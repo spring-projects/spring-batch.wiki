@@ -62,6 +62,9 @@ None of the previous Github Actions changes the version in the code and pushes t
 $./mvnw versions:set -DgenerateBackupPoms=false -DnewVersion=5.0.1
 $git commit -a -m "Release version 5.0.1"
 $git tag -a v5.0.1 -m "Release version 5.0.1"
+$./mvnw versions:set -DgenerateBackupPoms=false -DnewVersion=5.0.2-SNAPSHOT
+$git commit -a -m "Next development version"
+$git push upstream main
 $git push upstream v5.0.1
 ```
 
