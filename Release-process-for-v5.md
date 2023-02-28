@@ -77,7 +77,7 @@ NB: The "v" prefix in the tag name is important, see https://github.com/spring-p
 
 # Part 5: Post-release tasks
 
-1. Generate the release notes and create a release on Github.
+1. Generate the release notes with the [Generate Release notes](https://github.com/spring-projects/spring-batch/actions/workflows/release-notes-generation.yml) action. You need to specify the milestone version (for example `5.0.1`) and the version of the [Github Changelog Generator](https://github.com/spring-io/github-changelog-generator/releases) (for example `0.0.8`). Copy the generated content from the action's log, amend it as needed and use the result to create a [release on Github](https://github.com/spring-projects/spring-batch/releases).
 2. Update the project's page on Contentful with the latest release/snapshot versions.
 3. Write a release announcement blog post.
 4. Tweet about the release using the `@SpringBatch` handle.
