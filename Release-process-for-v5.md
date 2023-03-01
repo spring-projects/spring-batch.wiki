@@ -17,7 +17,7 @@
 
 1. Update the main `pom.xml` with milestone/release versions of Spring snapshot dependencies and upgrade other dependencies if needed. Here is an example: [d594be1d](https://github.com/spring-projects/spring-batch/commit/d594be1d8725c07e5c9d7f8a54bf2a6040ba71d9). Make sure dependencies versions align with [those](https://github.com/spring-projects/spring-boot/blob/3.0.x/spring-boot-project/spring-boot-dependencies/build.gradle) used by the Spring Boot version that will consume the current release. 
 2. Run a full build with `./mvnw clean verify site`
-3. Commit the changes in `pom.xml` with a message like: `Prepare release 5.0.2`
+3. Commit and push the changes in `pom.xml` with a message like: `Prepare release 5.0.2`
 
 # Part 2: Perform the release
 
