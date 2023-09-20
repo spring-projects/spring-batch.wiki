@@ -105,7 +105,7 @@ NB: The "v" prefix in the tag name is important, see https://github.com/spring-p
 # Part 4: Update the documentation
 
 1. Go to Github Actions: https://github.com/spring-projects/spring-batch/actions.
-2. Run the "Documentation Upload" workflow by providing the version to release. This will generate a distribution of the documentation (java docs, reference docs, XSDs) and upload it to the documentation server where needed.
+2. Run the "Documentation Upload" workflow by providing the version to release. This will generate a distribution of the documentation (java docs and XSDs) and upload it to the documentation server where needed.
 
 # Part 5: Post-release tasks
 
