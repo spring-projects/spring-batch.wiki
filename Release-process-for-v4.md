@@ -21,7 +21,7 @@
 
 2.1 Go to Github Actions: https://github.com/spring-projects/spring-batch/actions.
 
-2.2 Run the "Artifactory Staging for 4.3.x" workflow.
+2.2 Run the "Artifactory Staging" workflow **from the `4.3.x` branch** ❗.
 
 2.3 Check uploaded jars in http://repo.spring.io/libs-staging-local/
 
@@ -31,7 +31,7 @@
 
 3.1 Go to Github Actions: https://github.com/spring-projects/spring-batch/actions.
 
-3.2 Run the "Maven Central Staging for 4.3.x" workflow with the version to release
+3.2 Run the "Maven Central Release" workflow **from the `4.3.x` branch** ❗ and provide the version to release
 
 # Part 4: Post release tasks
 
