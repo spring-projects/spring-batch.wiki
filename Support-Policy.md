@@ -7,7 +7,7 @@ Spring Batch follows the [VMware Tanzu OSS support policy](https://tanzu.vmware.
 
 [Commercial support is also available](https://tanzu.vmware.com/spring-runtime) from VMware which offers an extended support period.
 
-All Spring Batch releases are publicly available from Maven Central. Snapshots and milestone releases are publicly available from https://repo.spring.io. We do not have a private repository reserved only for paying customers.
+All Spring Batch releases are publicly available from Maven Central. Snapshots and milestone releases are publicly available from https://repo.spring.io.
 
 ## Releases
 
