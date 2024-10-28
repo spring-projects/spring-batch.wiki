@@ -84,5 +84,6 @@ NB: The "v" prefix in the tag name is important, see https://github.com/spring-p
 4. Tweet about the release using the `@SpringBatch` handle.
 5. Post a message in the `#spring-release` slack channel.
 7. Close the [GitHub milestone](https://github.com/spring-projects/spring-batch/milestones) of the release
-8. Update Spring dependencies to next snapshot versions in `pom.xml`. Here is an example: [4dda48df](https://github.com/spring-projects/spring-batch/commit/4dda48dfccf54681260f71c51f87a8c5af451d35)
+8. Update Spring dependencies to next snapshot versions in `pom.xml`. Here is an example: [4dda48df](https://github.com/spring-projects/spring-batch/commit/4dda48dfccf54681260f71c51f87a8c5af451d35).
+9. Update the "Latest news" section in the main `README.md` with the link to the release announcement's blog post.
 
