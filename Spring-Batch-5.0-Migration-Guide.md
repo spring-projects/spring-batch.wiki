@@ -110,8 +110,8 @@ The Map-based job repository/explorer implementation were deprecated in v4 and c
 
 ### Transaction manager bean exposure/configuration
 
-Up until version 4.3, the `@EnableBatchProcessing` annotation exposed a tranasaction manager bean in the application
-context. While this was convenient in many cases, the unconditional exposure of a tranasaction manager could
+Up until version 4.3, the `@EnableBatchProcessing` annotation exposed a transaction manager bean in the application
+context. While this was convenient in many cases, the unconditional exposure of a transaction manager could
 interfere with a user-defined transaction manager. In this release, `@EnableBatchProcessing` does not expose a
 transaction manager bean in the application context anymore. This change is related to issue https://github.com/spring-projects/spring-batch/issues/816.
 
