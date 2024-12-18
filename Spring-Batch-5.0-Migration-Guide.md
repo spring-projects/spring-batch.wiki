@@ -93,7 +93,7 @@ This is related to the way job parameters are persisted as revisited in https://
 A new column `CREATE_TIME` was added in v5. You should create it in the table according to your database server, something like:
 
 ```sql
-ALTER TABLE BATCH_STEP_EXECUTION ADD CREATE_TIME TIMESTAMP NOT NULL DEFAULT '1970-01-01 00:00:00';
+ALTER TABLE BATCH_STEP_EXECUTION ADD CREATE_TIME TIMESTAMP NOT NULL DEFAULT '1970-01-01 00:00:01';
 ```
 
 Moreover, the `NOT NULL` constraint was dropped from the `START_TIME` column:
