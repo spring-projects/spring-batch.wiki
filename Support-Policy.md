@@ -1,11 +1,11 @@
 ## Spring Batch Support Policy
 
-Spring Batch follows the [VMware Tanzu OSS support policy](https://tanzu.vmware.com/support/oss) for critical bugs and security issues.
+Spring Batch follows the [VMware Tanzu Spring OSS support policy](https://spring.io/support-policy) for critical bugs and security issues.
 
 * Major versions will be supported for at least 3 years from the release date (but you must run a supported minor version).
 * Minor versions will be supported for at least 12 months.
 
-[Commercial support is also available](https://tanzu.vmware.com/spring-runtime) from VMware which offers an extended support period.
+[Commercial support is also available](https://spring.io/support) from VMware which offers an extended support period.
 
 All Spring Batch releases are publicly available from Maven Central. Snapshots and milestone releases are publicly available from https://repo.spring.io.
 
