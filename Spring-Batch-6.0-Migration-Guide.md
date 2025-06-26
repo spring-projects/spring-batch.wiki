@@ -115,7 +115,14 @@ Please refer to the Javadoc of each API for more details about the suggested rep
 
 # Moved APIs
 
-TBD
+- All APIs under `org.springframework.batch.core.explore` package have been moved under `org.springframework.batch.core.repository.explore`
+- `JdbcExecutionContextDao`, `JdbcJobExecutionDao`, `JdbcJobInstanceDao` and `JdbcStepExecutionDao` have been moved from `org.springframework.batch.core.repository.dao` to `org.springframework.batch.core.repository.dao.jdbc`
+- `MongoExecutionContextDao`, `MongoJobExecutionDao`, `MongoJobInstanceDao`, `MongoStepExecutionDao` and `MongoSequenceIncrementer` have been moved from `org.springframework.batch.core.repository.dao` to `org.springframework.batch.core.repository.dao.mongo`
+- `Partitioner`, `PartitionNameProvider`, `PartitionStep` and `StepExecutionAggregator` have been moved from `org.springframework.batch.core.partition.support` to `org.springframework.batch.core.partition`
+- `ChunkListener`, `ItemProcessListener`, `ItemReadListener`, `ItemWriteListener`, `JobExecutionListener`, `SkipListener`, `StepExecutionListener` and `StepListener` have been moved from `org.springframework.batch.core` to `org.springframework.batch.core.listener`
+- `Job`, `JobExecution`, `JobExecutionException`, `JobInstance`, `JobInterruptedException`, `JobKeyGenerator`, `DefaultJobKeyGenerator`, `StartLimitExceededException` and `UnexpectedJobExecutionException` have been moved from `org.springframework.batch.core` to `org.springframework.batch.core.job`
+- `CompositeJobParametersValidator`, `DefaultJobParametersValidator`, `JobParameter`, `JobParameters`, `JobParametersBuilder`, `JobParametersIncrementer`, `JobParametersInvalidException` and `JobParametersValidator` have been moved from `org.springframework.batch.core` to `org.springframework.batch.core.job.parameters`
+- `Step`, `StepContribution` and `StepExecution` have been moved from `org.springframework.batch.core` to `org.springframework.batch.core.step`
 
 # Removed APIs
 
