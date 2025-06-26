@@ -119,7 +119,42 @@ TBD
 
 The following APIs were deprecated in previous versions and have been removed in this release:
 
-TBD
+- method `org.springframework.batch.core.configuration.support.DefaultBatchConfiguration#getLobHandler`
+- Attribute `lobHandlerRef` in `@EnableBatchProcessing`
+- Attribute `lob-handler` in XML element `step`
+- method `org.springframework.batch.core.repository.dao.JdbcExecutionContextDao#setLobHandler`
+- method `org.springframework.batch.core.repository.dao.JdbcJobInstanceDao#setJobIncrementer`
+- method `org.springframework.batch.core.repository.support.JobRepositoryFactoryBean#setLobHandler`
+- method `org.springframework.batch.core.configuration.support.DefaultBatchConfiguration#jobLauncher`
+- method `org.springframework.batch.core.configuration.support.DefaultBatchConfiguration#jobOperator`
+- method `org.springframework.batch.core.configuration.support.DefaultBatchConfiguration#jobRegistryBeanPostProcessor`
+- class `org.springframework.batch.core.configuration.support.JobRegistryBeanPostProcessor`
+- method `org.springframework.batch.core.explore.support.JobExplorerFactoryBean#setLobHandler`
+- constructor `org.springframework.batch.core.job.builder.JobBuilder#JobBuilder(String name)`
+- class `org.springframework.batch.core.listener.ChunkListenerSupport`
+- class `org.springframework.batch.core.listener.JobExecutionListenerSupport`
+- class `org.springframework.batch.core.listener.SkipListenerSupport`
+- class `org.springframework.batch.core.listener.StepExecutionListenerSupport`
+- method `org.springframework.batch.core.step.builder.AbstractTaskletStepBuilder#throttleLimit`
+- constructor `org.springframework.batch.core.step.builder.StepBuilder#StepBuilder(String name)`
+- method `org.springframework.batch.core.step.builder.TaskletStepBuilder#tasklet(Tasklet tasklet)`
+- method `org.springframework.batch.core.step.factory.SimpleStepFactoryBean#setThrottleLimit`
+- classes `org.springframework.batch.item.data.MongoItemReader` and `org.springframework.batch.item.data.builder.MongoItemReaderBuilder`
+- method `org.springframework.batch.item.data.MongoItemWriter#setDelete`
+- method `org.springframework.batch.item.data.builder.MongoItemWriterBuilder#delete(boolean delete)`
+- class `org.springframework.batch.item.data.Neo4jItemReader` and `org.springframework.batch.item.data.Neo4jItemWriter`
+- method `org.springframework.batch.item.database.support.SqlPagingQueryUtils#generateLimitGroupedSqlQuery(AbstractSqlPagingQueryProvider provider, boolean remainingPageQuery, String limitClause)`
+- class `org.springframework.batch.item.database.support.SqlWindowingPagingQueryProvider`
+- class `org.springframework.batch.repeat.listener.RepeatListenerSupport`
+- method `org.springframework.batch.repeat.support.TaskExecutorRepeatTemplate#setThrottleLimit`
+- class `org.springframework.batch.support.SystemPropertyInitializer`
+- constructor `org.springframework.batch.integration.chunk.RemoteChunkingManagerStepBuilder#RemoteChunkingManagerStepBuilder(String stepName)`
+- method `org.springframework.batch.integration.chunk.RemoteChunkingManagerStepBuilder#RemoteChunkingManagerStepBuilder repository(JobRepository jobRepository)`
+- constructor `org.springframework.batch.integration.partition.RemotePartitioningManagerStepBuilder#RemotePartitioningManagerStepBuilder(String stepName)`
+- constructor `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#RemotePartitioningWorkerStepBuilder(String name)`
+- method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#RemotePartitioningWorkerStepBuilder repository(JobRepository jobRepository)`
+- method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#tasklet(Tasklet tasklet)`
+- method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#chunk(CompletionPolicy completionPolicy)`
 
 Moreover, the following APIs have been removed/updated without deprecation:
 
