@@ -101,15 +101,83 @@ class MyJobConfiguration extends JdbcDefaultBatchConfiguration  {
 - The configuration of a `JobLauncher` has been replaced with a `JobOperator`. This is due to the fact that `JobOperator` now extends `JobLauncher` and there is no need for a `JobLauncher` bean anymore, which is now deprecated (See "Deprecated APIs" section).
 - The configuration of a `JobRegistrySmartInitializingSingleton` bean has been removed. The `MapJobRegistry` is now smart enough to populate itself with jobs from the application context on startup. `JobRegistrySmartInitializingSingleton` is now deprecated (See "Deprecated APIs" section).
 
-## Database schema updates
-
-TBD
-
 # Deprecated APIs
 
 The following APIs have been deprecated in version 6.0:
 
-TBD
+### Deprecated classes and interfaces
+
+- `JobRepositoryFactoryBean`: renamed to `JdbcRepositoryFactoryBean `
+- `JobExplorerFactoryBean`: renamed to `JdbcJobExplorerFactoryBean `
+- `AutomaticJobRegistrarBeanPostProcessor`
+- `AbstractApplicationContextFactory`
+- `ApplicationContextFactory`
+- `ApplicationContextJobFactory`
+- `AutomaticJobRegistrar`
+- `ClasspathXmlApplicationContextsFactoryBean`
+- `DefaultJobLoader`
+- `GenericApplicationContextFactory`
+- `JobFactoryRegistrationListener`
+- `JobLoader`
+- `JobLocator`
+- `ReferenceJobFactory`
+- `JobFactory`
+- `JobLocator`
+- `ListableJobLocator`
+- `CommandLineJobRunner`
+- `JvmSystemExiter`
+- `RuntimeExceptionTranslator`
+- `SystemExiter`
+- `TaskExecutorJobLauncher`
+- `JobLauncher`
+- `AbstractJobExplorerFactoryBean`
+- `JdbcJobExplorerFactoryBean`
+- `JobExplorerFactoryBean`
+- `MongoJobExplorerFactoryBean`
+- `SimpleJobExplorer`
+- `JobExplorer`
+- `StepExecutionSimpleCompletionPolicy`
+- `PropertiesConverter`
+
+### Deprecated methods
+
+- `JobExplorer#isJobInstanceExists(String jobName, JobParameters jobParameters)`
+- `JobExplorer#findJobExecutions(JobInstance jobInstance)`
+- `JobExplorer#findJobInstancesByJobName(String jobName, int start, int count)`
+- `JobExplorer#findJobInstancesByName(String jobName, int start, int count)`
+- `SimpleJobExplorer#findJobInstancesByJobName(String jobName, int start, int count)`
+- `JobInstanceDao#findJobInstancesByName(String jobName, final int start, final int count)`
+- `JdbcJobInstanceDao#findJobInstancesByName(String jobName, final int start, final int count)`
+- `MongoJobInstanceDao#findJobInstancesByName(String jobName, final int start, final int count)`
+- `JobOperator#getExecutions(long instanceId)`
+- `JobOperator#getJobInstances(String jobName, int start, int count)`
+- `JobOperator#getJobInstance(String jobName, JobParameters jobParameters)`
+- `JobOperator#getRunningExecutions(String jobName)`
+- `JobOperator#getParameters(long executionId)`
+- `JobOperator#getSummary(long executionId)`
+- `JobOperator#getStepExecutionSummaries(long executionId)`
+- `JobOperator#start(String jobName, Properties parameters)`
+- `JobOperator#getJobNames`
+- `JobOperator#restart(long executionId)`
+- `JobOperator#startNextInstance(String jobName)`
+- `JobOperator#stop(long executionId)`
+- `JobOperator#abandon(long jobExecutionId)`
+- `SimpleJobOperator#start(String jobName, Properties parameters)`
+- `SimpleJobOperator#getJobNames`
+- `SimpleJobOperator#restart(long executionId)`
+- `SimpleJobOperator#startNextInstance(String jobName)`
+- `SimpleJobOperator#stop(long executionId)`
+- `SimpleJobOperator#abandon(long jobExecutionId)`
+- `SimpleJobOperator#getExecutions(long instanceId)`
+- `SimpleJobOperator#getJobInstances(String jobName, int start, int count)`
+- `SimpleJobOperator#getJobInstance(String jobName, JobParameters jobParameters)`
+- `SimpleJobOperator#getRunningExecutions(String jobName)`
+- `SimpleJobOperator#getParameters(long executionId)`
+- `SimpleJobOperator#getSummary(long executionId)`
+- `SimpleJobOperator#getStepExecutionSummaries(long executionId)`
+- `SimpleJobOperator#setJobParametersConverter(JobParametersConverter jobParametersConverter)`
+- `DefaultBatchConfiguration#getJobParametersConverter()`
+- `EnableBatchProcessing#modular`
 
 Please refer to the Javadoc of each API for more details about the suggested replacement.
 
@@ -164,11 +232,3 @@ The following APIs were deprecated in previous versions and have been removed in
 - method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#RemotePartitioningWorkerStepBuilder repository(JobRepository jobRepository)`
 - method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#tasklet(Tasklet tasklet)`
 - method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#chunk(CompletionPolicy completionPolicy)`
-
-Moreover, the following APIs have been removed/updated without deprecation:
-
-TBD
-
-# Pruning
-
-TBD
