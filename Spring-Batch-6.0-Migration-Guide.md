@@ -13,11 +13,9 @@ Spring Batch 6 upgrades its Spring dependencies to the following versions:
 * Spring for Apache Kafka 4
 * Micrometer 1.15
 
-## Database schema updates
+## Infrastructure beans configuration
 
-TBD
-
-## Infrastructure beans configuration with `@EnableBatchProcessing`
+### Changes related to `@EnableBatchProcessing`
 
 Before v6, the `@EnableBatchProcessing` annotation was tied to a JDBC-based infrastructure. This is not the case anymore. Two new annotations have been introduced to configure the underlying job repository: `@EnableJdbcJobRepository` and `EnableMongoJobRepository`.
 
@@ -52,7 +50,7 @@ class MyJobConfiguration {
 }
 ```
 
-## Infrastructure beans configuration with `DefaultBatchConfiguration`
+### Changes related to `DefaultBatchConfiguration`
 
 Similar to the annotation-based approach, the programmatic model based on `DefaultBatchConfiguration` has been updated by introducing two new configuration classes to define store-specific attributes: `JdbcDefaultBatchConfiguration` and `MongoDefaultBatchConfiguration`.
 
@@ -93,6 +91,16 @@ class MyJobConfiguration extends JdbcDefaultBatchConfiguration  {
 	}
 }
 ```
+
+### Changes related to the default batch configuration
+
+- The `DefaultBatchConfiguration` now configures a "resourceless" batch infrastructure (ie a `ResourcelessJobRepository` and a `ResourcelessTransactionManager`). This is to remove the need for an additional dependency to an in-memory database for those who do not need batch meta-data.
+- The configuration of a `JobExplorer` bean has been removed. This is due to the fact that `JobRepository` now extends `JobExplorer` and there is no need for a `JobExplorer` bean anymore, which is now deprecated (See "Deprecated APIs" section).
+- The configuration of a `JobLauncher` has been replaced with a `JobOperator`. This is due to the fact that `JobOperator` now extends `JobLauncher` and there is no need for a `JobLauncher` bean anymore, which is now deprecated (See "Deprecated APIs" section).
+
+## Database schema updates
+
+TBD
 
 # Deprecated APIs
 
