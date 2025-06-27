@@ -138,6 +138,7 @@ The following APIs have been deprecated in version 6.0:
 - `JobExplorer`
 - `StepExecutionSimpleCompletionPolicy`
 - `PropertiesConverter`
+- `JobParametersConverter` and all conversion utilities in `org.springframework.batch.core.converter`
 
 ### Deprecated methods
 
