@@ -13,7 +13,7 @@ Spring Batch 6 upgrades its Spring dependencies to the following versions:
 * Spring Data 4
 * Spring AMQP 4
 * Spring for Apache Kafka 4
-* Micrometer 1.15
+* Micrometer 1.16
 
 ## Infrastructure beans configuration
 
