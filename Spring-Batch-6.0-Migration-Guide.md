@@ -119,7 +119,6 @@ The following APIs have been deprecated in version 6.0:
 - `GenericApplicationContextFactory`
 - `JobFactoryRegistrationListener`
 - `JobLoader`
-- `JobLocator`
 - `ReferenceJobFactory`
 - `JobFactory`
 - `JobLocator`
