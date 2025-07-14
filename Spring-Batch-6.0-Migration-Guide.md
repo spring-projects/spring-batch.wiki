@@ -9,7 +9,7 @@ This document is meant to help you migrate your applications to Spring Batch 6.0
 Spring Batch 6 upgrades its Spring dependencies to the following versions:
 
 * Spring Framework 7
-* Spring Integration 4
+* Spring Integration 7
 * Spring Data 4
 * Spring AMQP 4
 * Spring for Apache Kafka 4
