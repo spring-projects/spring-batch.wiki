@@ -107,7 +107,7 @@ The following APIs have been deprecated in version 6.0:
 
 ### Deprecated classes and interfaces
 
-- `JobRepositoryFactoryBean`: renamed to `JdbcRepositoryFactoryBean `
+- `JobRepositoryFactoryBean`: renamed to `JdbcJobRepositoryFactoryBean `
 - `JobExplorerFactoryBean`: renamed to `JdbcJobExplorerFactoryBean `
 - `AutomaticJobRegistrarBeanPostProcessor`
 - `AbstractApplicationContextFactory`
