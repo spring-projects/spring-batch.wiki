@@ -121,6 +121,8 @@ The following APIs have been deprecated in version 6.0:
 - `org.springframework.batch.core.configuration.JobFactory`
 - `org.springframework.batch.core.configuration.JobLocator`
 - `org.springframework.batch.core.configuration.ListableJobLocator`
+- `org.springframework.batch.core.configuration.support.JobLoader`
+- `org.springframework.batch.core.configuration.support.DefaultJobLoader`
 - `org.springframework.batch.core.launch.support.CommandLineJobRunner`
 - `org.springframework.batch.core.launch.support.JvmSystemExiter`
 - `org.springframework.batch.core.launch.support.RuntimeExceptionTranslator`
