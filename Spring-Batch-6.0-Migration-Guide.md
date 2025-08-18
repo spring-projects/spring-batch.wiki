@@ -107,36 +107,35 @@ The following APIs have been deprecated in version 6.0:
 
 ### Deprecated classes and interfaces
 
-- `JobRepositoryFactoryBean`: renamed to `JdbcJobRepositoryFactoryBean `
-- `JobExplorerFactoryBean`: renamed to `JdbcJobExplorerFactoryBean `
-- `AutomaticJobRegistrarBeanPostProcessor`
-- `AbstractApplicationContextFactory`
-- `ApplicationContextFactory`
-- `ApplicationContextJobFactory`
-- `AutomaticJobRegistrar`
-- `ClasspathXmlApplicationContextsFactoryBean`
-- `DefaultJobLoader`
-- `GenericApplicationContextFactory`
-- `JobFactoryRegistrationListener`
-- `JobLoader`
-- `ReferenceJobFactory`
-- `JobFactory`
-- `JobLocator`
-- `ListableJobLocator`
-- `CommandLineJobRunner`
-- `JvmSystemExiter`
-- `RuntimeExceptionTranslator`
-- `SystemExiter`
-- `TaskExecutorJobLauncher`
-- `JobLauncher`
-- `AbstractJobExplorerFactoryBean`
-- `JdbcJobExplorerFactoryBean`
-- `JobExplorerFactoryBean`
-- `MongoJobExplorerFactoryBean`
-- `SimpleJobExplorer`
-- `JobExplorer`
-- `StepExecutionSimpleCompletionPolicy`
-- `PropertiesConverter`
+- `org.springframework.batch.core.repository.support.JobRepositoryFactoryBean`: renamed to `JdbcJobRepositoryFactoryBean `
+- `org.springframework.batch.core.repository.explore.support.JobExplorerFactoryBean`: renamed to `JdbcJobExplorerFactoryBean `
+- `org.springframework.batch.core.configuration.annotation.AutomaticJobRegistrarBeanPostProcessor`
+- `org.springframework.batch.core.configuration.support.AbstractApplicationContextFactory`
+- `org.springframework.batch.core.configuration.support.ApplicationContextFactory`
+- `org.springframework.batch.core.configuration.support.ApplicationContextJobFactory`
+- `org.springframework.batch.core.configuration.support.AutomaticJobRegistrar`
+- `org.springframework.batch.core.configuration.support.ClasspathXmlApplicationContextsFactoryBean`
+- `org.springframework.batch.core.configuration.support.GenericApplicationContextFactory`
+- `org.springframework.batch.core.configuration.support.JobFactoryRegistrationListener`
+- `org.springframework.batch.core.configuration.support.ReferenceJobFactory`
+- `org.springframework.batch.core.configuration.JobFactory`
+- `org.springframework.batch.core.configuration.JobLocator`
+- `org.springframework.batch.core.configuration.ListableJobLocator`
+- `org.springframework.batch.core.launch.support.CommandLineJobRunner`
+- `org.springframework.batch.core.launch.support.JvmSystemExiter`
+- `org.springframework.batch.core.launch.support.RuntimeExceptionTranslator`
+- `org.springframework.batch.core.launch.support.SystemExiter`
+- `org.springframework.batch.core.launch.support.TaskExecutorJobLauncher`
+- `org.springframework.batch.core.launch.JobLauncher`
+- `org.springframework.batch.core.repository.explore.support.AbstractJobExplorerFactoryBean`
+- `org.springframework.batch.core.repository.explore.support.JdbcJobExplorerFactoryBean`
+- `org.springframework.batch.core.repository.explore.support.JobExplorerFactoryBean`
+- `org.springframework.batch.core.repository.explore.support.MongoJobExplorerFactoryBean`
+- `org.springframework.batch.core.repository.explore.support.SimpleJobExplorer`
+- `org.springframework.batch.core.repository.explore.JobExplorer`
+- `org.springframework.batch.core.resource.StepExecutionSimpleCompletionPolicy`
+- `org.springframework.batch.support.PropertiesConverter`
+- `org.springframework.batch.test.StepRunner`
 
 ### Deprecated methods
 
@@ -231,3 +230,15 @@ The following APIs were deprecated in previous versions and have been removed in
 - method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#RemotePartitioningWorkerStepBuilder repository(JobRepository jobRepository)`
 - method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#tasklet(Tasklet tasklet)`
 - method `org.springframework.batch.integration.partition.RemotePartitioningWorkerStepBuilder#chunk(CompletionPolicy completionPolicy)`
+
+# Renamed APIs
+
+- The setter `org.springframework.batch.core.step.job.JobStep#setJobLauncher(JobLauncher jobLauncher)` was renamed to `setJobOperator(JobOperator jobOperator)` and now requires a `JobOperator` instead of a `JobLauncher`
+- The setter `org.springframework.batch.core.step.builder.JobStepBuilder#launcher(JobLauncher jobLauncher)` was renamed to `operator(JobOperator jobOperator)` and now requires a `JobOperator` instead of a `JobLauncher`
+- The attribute `job-launcher` of the XML element `step.job` in `spring-batch.xsd` was renamed to `job-operator` and now requires a `JobOperator` instead of a `JobLauncher`
+- The constructor `org.springframework.batch.integration.launch.JobLaunchingGateway(JobLauncher jobLauncher)` now accepts a `JobOperator` instead of a `JobLauncher`
+- `org.springframework.batch.integration.launch.JobLaunchingMessageHandler(JobLauncher jobLauncher)` now accepts a `JobOperator` instead of a `JobLauncher`
+- The attribute `` of the XML element `job-launching-gateway` in `spring-batch-integration.xsd` was renamed to `job-operator` and now requires a `JobOperator` instead of a `JobLauncher`
+- The setter `org.springframework.batch.core.step.tasklet.SystemCommandTasklet#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository ` instead of a `JobExplorer `
+- The constructor `org.springframework.batch.core.partition.support.RemoteStepExecutionAggregator(JobExplorer jobExplorer)`  now accepts a `JobRepository` instead of a `JobExplorer`
+- The setter `org.springframework.batch.core.partition.support.RemoteStepExecutionAggregator#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository ` instead of a `JobExplorer `
