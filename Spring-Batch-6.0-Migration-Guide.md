@@ -138,6 +138,7 @@ The following APIs have been deprecated in version 6.0:
 - `org.springframework.batch.core.resource.StepExecutionSimpleCompletionPolicy`
 - `org.springframework.batch.support.PropertiesConverter`
 - `org.springframework.batch.test.StepRunner`
+- `org.springframework.batch.item.SkipWrapper`
 
 ### Deprecated methods
 
@@ -178,6 +179,25 @@ The following APIs have been deprecated in version 6.0:
 - `SimpleJobOperator#setJobParametersConverter(JobParametersConverter jobParametersConverter)`
 - `DefaultBatchConfiguration#getJobParametersConverter()`
 - `EnableBatchProcessing#modular`
+- `Chunk#Chunk(List<? extends W> items, List<SkipWrapper<W>> skips)`
+- `Chunk#getSkips()`
+- `Chunk#getErrors()`
+- `Chunk#skip(Exception e)`
+- `Chunk#getSkipsSize()`
+- `Chunk#isEnd()`
+- `Chunk#setEnd()`
+- `Chunk#isBusy()`
+- `Chunk#setBusy(boolean)`
+- `Chunk#clearSkips()`
+- `Chunk#getUserData()`
+- `Chunk#setUserData(Object)`
+- `Chunk#chunk(CompletionPolicy, PlatformTransactionManager)`
+- `ChunkListener#beforeChunk(ChunkContext)`
+- `ChunkListener#afterChunk(ChunkContext)`
+- `ChunkListener#afterChunkError(ChunkContext)`
+- `CompositeChunkListener#beforeChunk(ChunkContext)`
+- `CompositeChunkListener#afterChunk(ChunkContext)`
+- `CompositeChunkListener#afterChunkError(ChunkContext)`
 
 Please refer to the Javadoc of each API for more details about the suggested replacement.
 
