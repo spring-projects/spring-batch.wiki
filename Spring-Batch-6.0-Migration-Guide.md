@@ -99,7 +99,9 @@ class MyJobConfiguration extends JdbcDefaultBatchConfiguration  {
 - The `DefaultBatchConfiguration` now configures a "resourceless" batch infrastructure (ie a `ResourcelessJobRepository` and a `ResourcelessTransactionManager`). This is to remove the need for an additional dependency to an in-memory database for those who do not need batch meta-data.
 - The configuration of a `JobExplorer` bean has been removed. This is due to the fact that `JobRepository` now extends `JobExplorer` and there is no need for a `JobExplorer` bean anymore, which is now deprecated (See "Deprecated APIs" section).
 - The configuration of a `JobLauncher` has been replaced with a `JobOperator`. This is due to the fact that `JobOperator` now extends `JobLauncher` and there is no need for a `JobLauncher` bean anymore, which is now deprecated (See "Deprecated APIs" section).
-- The configuration of a `JobRegistrySmartInitializingSingleton` bean has been removed. The `MapJobRegistry` is now smart enough to populate itself with jobs from the application context on startup. `JobRegistrySmartInitializingSingleton` is now deprecated (See "Deprecated APIs" section).
+- The configuration of a `JobRegistrySmartInitializingSingleton` bean has been removed. The `MapJobRegistry` is now optional as well , and is smart enough to populate itself with jobs from the application context on startup. `JobRegistrySmartInitializingSingleton` is now deprecated (See "Deprecated APIs" section).
+- The configuration of a transaction manager in `JobOperatorFactoryBean` is now optional
+- The configuration of a transaction manager in tasklet and chunk-oriented steps is now optional
 
 # Deprecated APIs
 
@@ -107,6 +109,24 @@ The following APIs have been deprecated in version 6.0:
 
 ### Deprecated classes and interfaces
 
+- `FaultTolerantStepBuilder`
+- `SimpleStepBuilder`
+- `BatchListenerFactoryHelper`
+- `FaultTolerantStepFactoryBean`
+- `SimpleStepFactoryBean`
+- `BatchRetryTemplate`
+- `ChunkMonitor`
+- `ChunkOrientedTasklet`
+- `ChunkProcessor`
+- `ChunkProvider`
+- `DefaultItemFailureHandler`
+- `FaultTolerantChunkProcessor`
+- `FaultTolerantChunkProvider`
+- `KeyGenerator`
+- `SimpleChunkProcessor`
+- `SimpleChunkProvider`
+- `SimpleRetryExceptionHandler`
+- `LimitCheckingItemSkipPolicy`
 - `org.springframework.batch.core.repository.support.JobRepositoryFactoryBean`: renamed to `JdbcJobRepositoryFactoryBean `
 - `org.springframework.batch.core.repository.explore.support.JobExplorerFactoryBean`: renamed to `JdbcJobExplorerFactoryBean `
 - `org.springframework.batch.core.configuration.annotation.AutomaticJobRegistrarBeanPostProcessor`
@@ -142,6 +162,9 @@ The following APIs have been deprecated in version 6.0:
 
 ### Deprecated methods
 
+- `StepBuilder#chunk(int chunkSize, PlatformTransactionManager transactionManager)`
+- `StepBuilder#chunk(CompletionPolicy completionPolicy, PlatformTransactionManager transactionManager)`
+- `StoppableTasklet#stop()`
 - `JobExplorer#isJobInstanceExists(String jobName, JobParameters jobParameters)`
 - `JobExplorer#findJobExecutions(JobInstance jobInstance)`
 - `JobExplorer#findJobInstancesByJobName(String jobName, int start, int count)`
