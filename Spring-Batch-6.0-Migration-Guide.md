@@ -17,14 +17,15 @@ Spring Batch 6 upgrades its Spring dependencies to the following versions:
 * Spring for Apache Kafka 4
 * Micrometer 1.16
 
-## Batch domain model change
+## Batch domain model changes
 
 The Batch domain model was redesigned towards immutability. This had the following consequences in terms of API changes:
 
 - It is not possible to re-assign an ID to any class extending `org.springframework.batch.core.Entity` (ie `JobInstance`, `JobExecution`, etc)
 - Entity IDs have been changed from the wrapper `Long` type to the primitive `long` type. This is to avoid nullability issues in the `JobRepository` and `JobOperator` APIs
 - It is not possible to create orphan entities anymore (ie a job execution without a parent job instance, or a step execution without a parent job execution)
-- It is not possible to create batch artefacts (item readers, writers, etc) with default constructors. Required dependencies must now be specified at construction time.
+- It is not possible to query for "shallow" entities anymore (as in v5). Querying the job repository for an entity will return the entity and its siblings. We do not recommend keeping references to many job instances in memory, and a careful retention policy is now required on the client side. This issue is a no problem when following the best practice of running a single job in its own JVM.
+- It is not possible to create batch artefacts (item readers, writers, etc) with default constructors + setters + `afterPropertiesSet` call. Required dependencies must now be specified at construction time.
 
 ## Infrastructure beans configuration
 
