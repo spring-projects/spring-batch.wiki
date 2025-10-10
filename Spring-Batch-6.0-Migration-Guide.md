@@ -142,12 +142,12 @@ The legacy implementation will be available in a deprecated form for the entire 
 
 ## Observability changes
 
-The usage of Micrometer's global static meter registry was removed. It is required to configure a MeterRegistry as a bean in the application context to collect batch metrics. Here is a typical configuration:
+The usage of Micrometer's global static meter registry was removed. It is now required to configure a `MeterRegistry` as a bean in the application context to collect batch metrics. Here is a typical configuration:
 
 ```
 @Configuration
 @EnableBatchProcessing
-static class DeclarativeTestConfiguration {
+static class MyJobConfiguration {
 
     @Bean
     public Job job(JobRepository jobRepository) {
