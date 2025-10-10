@@ -2,6 +2,8 @@
 
 This document is meant to help you migrate your applications to Spring Batch 6.0. Spring Batch 6 does *not* change the minimum required Java version which remains Java 17+.
 
+❗ Heads-up: While we tried to carefully list all changes here, we might have missed an API. If that is the case, then please open an issue by reporting the missing information and we will update this migration guide accordingly.
+
 # Major changes
 
 ## Dependencies upgrade
@@ -14,6 +16,15 @@ Spring Batch 6 upgrades its Spring dependencies to the following versions:
 * Spring AMQP 4
 * Spring for Apache Kafka 4
 * Micrometer 1.16
+
+## Batch domain model change
+
+The Batch domain model was redesigned towards immutability. This had the following consequences in terms of API changes:
+
+- It is not possible to re-assign an ID to any class extending `org.springframework.batch.core.Entity` (ie `JobInstance`, `JobExecution`, etc)
+- Entity IDs have been changed from the wrapper `Long` type to the primitive `long` type. This is to avoid nullability issues in the `JobRepository` and `JobOperator` APIs
+- It is not possible to create orphan entities anymore (ie a job execution without a parent job instance, or a step execution without a parent job execution)
+- It is not possible to create batch artefacts (item readers, writers, etc) with default constructors. Required dependencies must now be specified at construction time.
 
 ## Infrastructure beans configuration
 
@@ -124,12 +135,51 @@ Step step = new StepBuilder("myStep", jobRepository)
 
 The legacy implementation will be available in a deprecated form for the entire v6 generation to give our users time to upgrade, but it will not be evolved or maintained in any way. Please consider moving to the new implementation in a timely manner during the lifetime of v6.
 
+## Database schema changes
+
+- The sequence `BATCH_JOB_SEQ` was renamed to `BATCH_JOB_INSTANCE_SEQ`
+
+## Observability changes
+
+The usage of Micrometer's global static meter registry was removed. It is required to configure a MeterRegistry as a bean in the application context to collect batch metrics. Here is a typical configuration:
+
+```
+@Configuration
+@EnableBatchProcessing
+static class DeclarativeTestConfiguration {
+
+    @Bean
+    public Job job(JobRepository jobRepository) {
+        return new JobBuilder(jobRepository)
+                   // job flow omitted
+                   .build();
+    }
+
+    @Bean
+    public SimpleMeterRegistry meterRegistry() {
+        return new SimpleMeterRegistry();
+    }
+
+    @Bean
+    public ObservationRegistry observationRegistry(MeterRegistry meterRegistry) {
+        ObservationRegistry observationRegistry = ObservationRegistry.create();
+        observationRegistry.observationConfig()
+            .observationHandler(new DefaultMeterObservationHandler(meterRegistry));
+        return observationRegistry;
+    }
+
+}
+```
+
+A complete example can be found in [ChunkOrientedStepObservabilityIntegrationTests](https://github.com/spring-projects/spring-batch/blob/main/spring-batch-core/src/test/java/org/springframework/batch/core/step/item/ChunkOrientedStepObservabilityIntegrationTests.java)
+
 # Deprecated features and APIs
 
 ## Deprecated features
 
-- The `batch:` XML namespace is deprecated in favor of Java configuration style. You can continue using the XML configuration style, but the `batch:` namespace will not evolve anymore.
-- Modular configurations through the `@EnableBatchProcessing(modular = true)` is deprecated in favor of Spring's context hierarchies and `GroupAwareJob`s.
+- The `batch:` XML namespace is deprecated in favor of Java configuration style. You can continue using the XML configuration style, but the `batch:` namespace will not evolve anymore and is scheduled for removal in v7
+- Modular configurations through the `@EnableBatchProcessing(modular = true)` is deprecated in favor of Spring's context hierarchies and `GroupAwareJob`s, and is scheduled for removal in v6.2
+- JUnit 4 support is now deprecated when using `@SpringBatchTest` in favor of JUnit 5+.
 
 ## Deprecated APIs
 
@@ -137,6 +187,10 @@ The following APIs have been deprecated in version 6.0:
 
 ### Deprecated classes and interfaces
 
+- `org.springframework.batch.core.step.item.SkipOverflowException`
+- `org.springframework.batch.core.step.item.ForceRollbackForWriteSkipException`
+- `org.springframework.batch.core.step.StepLocatorStepFactoryBean`
+- `org.springframework.batch.support.transaction.TransactionAwareProxyFactory`
 - `FaultTolerantStepBuilder`
 - `SimpleStepBuilder`
 - `BatchListenerFactoryHelper`
@@ -190,6 +244,7 @@ The following APIs have been deprecated in version 6.0:
 
 ### Deprecated methods
 
+- `org.springframework.batch.core.repository.JobRepository#getStepExecution(long, long)`
 - `StepBuilder#chunk(int chunkSize, PlatformTransactionManager transactionManager)`
 - `StepBuilder#chunk(CompletionPolicy completionPolicy, PlatformTransactionManager transactionManager)`
 - `StoppableTasklet#stop()`
@@ -254,6 +309,7 @@ Please refer to the Javadoc of each API for more details about the suggested rep
 
 # Moved APIs
 
+- All APIs defined in the `spring-batch-infrastructure` module were moved from `org.springframework.batch.*` to `org.springframework.batch.infrastructure.*`
 - All APIs under `org.springframework.batch.core.explore` package have been moved under `org.springframework.batch.core.repository.explore`
 - `JdbcExecutionContextDao`, `JdbcJobExecutionDao`, `JdbcJobInstanceDao` and `JdbcStepExecutionDao` have been moved from `org.springframework.batch.core.repository.dao` to `org.springframework.batch.core.repository.dao.jdbc`
 - `MongoExecutionContextDao`, `MongoJobExecutionDao`, `MongoJobInstanceDao`, `MongoStepExecutionDao` and `MongoSequenceIncrementer` have been moved from `org.springframework.batch.core.repository.dao` to `org.springframework.batch.core.repository.dao.mongo`
@@ -262,6 +318,8 @@ Please refer to the Javadoc of each API for more details about the suggested rep
 - `Job`, `JobExecution`, `JobExecutionException`, `JobInstance`, `JobInterruptedException`, `JobKeyGenerator`, `DefaultJobKeyGenerator`, `StartLimitExceededException` and `UnexpectedJobExecutionException` have been moved from `org.springframework.batch.core` to `org.springframework.batch.core.job`
 - `CompositeJobParametersValidator`, `DefaultJobParametersValidator`, `JobParameter`, `JobParameters`, `JobParametersBuilder`, `JobParametersIncrementer`, `JobParametersInvalidException` and `JobParametersValidator` have been moved from `org.springframework.batch.core` to `org.springframework.batch.core.job.parameters`
 - `Step`, `StepContribution` and `StepExecution` have been moved from `org.springframework.batch.core` to `org.springframework.batch.core.step`
+- `RunIdIncrementer` was moved from `org.springframework.batch.core.job.launch.support` to `org.springframework.batch.core.job.parameters`
+- `DataFieldMaxValueJobParametersIncrementer` was moved from `org.springframework.batch.core.job.launch.support` to `org.springframework.batch.core.job.parameters`
 
 # Removed APIs
 
@@ -306,6 +364,7 @@ The following APIs were deprecated in previous versions and have been removed in
 
 # Renamed APIs
 
+- The class `org.springframework.batch.integration.chunk.ChunkHandler` was renamed to `org.springframework.batch.integration.chunk.ChunkRequestHandler`
 - The setter `org.springframework.batch.core.step.job.JobStep#setJobLauncher(JobLauncher jobLauncher)` was renamed to `setJobOperator(JobOperator jobOperator)` and now requires a `JobOperator` instead of a `JobLauncher`
 - The setter `org.springframework.batch.core.step.builder.JobStepBuilder#launcher(JobLauncher jobLauncher)` was renamed to `operator(JobOperator jobOperator)` and now requires a `JobOperator` instead of a `JobLauncher`
 - The attribute `job-launcher` of the XML element `step.job` in `spring-batch.xsd` was renamed to `job-operator` and now requires a `JobOperator` instead of a `JobLauncher`
