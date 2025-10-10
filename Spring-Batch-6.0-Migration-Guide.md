@@ -103,7 +103,35 @@ class MyJobConfiguration extends JdbcDefaultBatchConfiguration  {
 - The configuration of a transaction manager in `JobOperatorFactoryBean` is now optional
 - The configuration of a transaction manager in tasklet and chunk-oriented steps is now optional
 
-# Deprecated APIs
+## New chunk-oriented model implementation 
+
+The new implementation can be used by changing the following method call:
+
+```
+// legacy implementation (v5)
+Step step = new StepBuilder("myStep", jobRepository)
+                .chunk(5, transactionManager)
+                // ...
+                .build();
+
+// new implementation (v6)
+Step step = new StepBuilder("myStep", jobRepository)
+                .chunk(5)
+                .transactionManager(transactionManager)
+                // ...
+                .build();
+```
+
+The legacy implementation will be available in a deprecated form for the entire v6 generation to give our users time to upgrade, but it will not be evolved or maintained in any way. Please consider moving to the new implementation in a timely manner during the lifetime of v6.
+
+# Deprecated features and APIs
+
+## Deprecated features
+
+- The `batch:` XML namespace is deprecated in favor of Java configuration style. You can continue using the XML configuration style, but the `batch:` namespace will not evolve anymore.
+- Modular configurations through the `@EnableBatchProcessing(modular = true)` is deprecated in favor of Spring's context hierarchies and `GroupAwareJob`s.
+
+## Deprecated APIs
 
 The following APIs have been deprecated in version 6.0:
 
