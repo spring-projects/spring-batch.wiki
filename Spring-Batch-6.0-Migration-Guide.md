@@ -143,7 +143,7 @@ The legacy implementation will be available in a deprecated form for the entire 
 
 ## Observability changes
 
-The usage of Micrometer's global static meter registry was removed. It is now required to configure a `MeterRegistry` as a bean in the application context to collect batch metrics. Here is a typical configuration:
+The usage of Micrometer's global static meter registry was removed. It is now required to configure an `ObservationRegistry` as a bean in the application context to collect batch metrics. Here is a typical configuration:
 
 ```
 @Configuration
@@ -158,16 +158,17 @@ static class MyJobConfiguration {
     }
 
     @Bean
-    public SimpleMeterRegistry meterRegistry() {
-        return new SimpleMeterRegistry();
-    }
-
-    @Bean
     public ObservationRegistry observationRegistry(MeterRegistry meterRegistry) {
         ObservationRegistry observationRegistry = ObservationRegistry.create();
         observationRegistry.observationConfig()
             .observationHandler(new DefaultMeterObservationHandler(meterRegistry));
         return observationRegistry;
+    }
+
+    // Defining the MeterRegistry as a bean is up to the user
+    @Bean
+    public SimpleMeterRegistry meterRegistry() {
+        return new SimpleMeterRegistry();
     }
 
 }
