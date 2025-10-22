@@ -137,6 +137,14 @@ Step step = new StepBuilder("myStep", jobRepository)
 
 The legacy implementation will be available in a deprecated form for the entire v6 generation to give our users time to upgrade, but it will not be evolved or maintained in any way. Please consider moving to the new implementation in a timely manner during the lifetime of v6.
 
+## Changes related to job parameters incrementer
+
+The `JobParametersIncrementer` concept is a useful abstraction to use when there is a natural sequence of job instances (hourly, daily, etc). The goal of this abstraction is to bootstrap the initial set of job parameters and let the framework calculate the parameters of the next instance in the sequence. This was clear since the initial design of the `JobOperator#startNextInstance(String jobName)` method (notice the lack of job parameters in the signature). The concept is similar to database sequences that are initialized once by the user and incremented automatically by the database system (ie not altered by the user anymore). Therefore, it does not make sense to provide job parameters when using an incrementer. If someone starts to modify the sequence's logic and altering job parameters in between instances, (s)he should not use an incrementer in the first place.
+
+Starting from v6, When a job parameters incrementer is attached to a job definition, the parameters of the next instance will be calculated by the framework, and any additional parameters supplied by the user will be ignored with a warning.
+
+Please refer to https://github.com/spring-projects/spring-batch/issues/4910 for more details about this change.
+
 ## Database schema changes
 
 - The sequence `BATCH_JOB_SEQ` was renamed to `BATCH_JOB_INSTANCE_SEQ`
