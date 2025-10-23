@@ -141,11 +141,11 @@ The legacy implementation will be available in a deprecated form for the entire 
 
 ### API changes
 
-For a long time before v6, the name of a job parameter lives outside the `JobParameter` class. It was used as a key of the internal map of `JobParameters` while it should be part of the `JobParameter` concept. This has a couple issues:
+Before v6, the name of a job parameter lived outside the `JobParameter` class. It was used as a key of the internal map of `JobParameters` while it should be part of the `JobParameter` concept. This had a couple issues:
 - Part of the state of an entity/value object is "detached" and lives outside the entity/value object
 - As a Spring Batch user, when you have a reference to a `JobParameter`, you cannot get its name without having to look into the parent `JobParameters`
 
-The main change in v6 is that name of a job parameter is now part of the `JobParameter` class *which is now a record* and the `JobParameters` class now holds a set of job parameters instead of a map from "name" -> nameless job parameter".
+The main change in v6 is that the name of a job parameter is now part of the `JobParameter` class *which is now a record* and the `JobParameters` class now holds a `Set<JobParameter>` instead of a Map from "name" -> "nameless job parameter".
 
 More details about this change can be found in https://github.com/spring-projects/spring-batch/issues/5010.
 
