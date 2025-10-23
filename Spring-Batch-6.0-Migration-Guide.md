@@ -137,7 +137,19 @@ Step step = new StepBuilder("myStep", jobRepository)
 
 The legacy implementation will be available in a deprecated form for the entire v6 generation to give our users time to upgrade, but it will not be evolved or maintained in any way. Please consider moving to the new implementation in a timely manner during the lifetime of v6.
 
-## Changes related to job parameters incrementer
+## Changes related to job parameters
+
+### API changes
+
+For a long time before v6, the name of a job parameter lives outside the `JobParameter` class. It was used as a key of the internal map of `JobParameters` while it should be part of the `JobParameter` concept. This has a couple issues:
+- Part of the state of an entity/value object is "detached" and lives outside the entity/value object
+- As a Spring Batch user, when you have a reference to a `JobParameter`, you cannot get its name without having to look into the parent `JobParameters`
+
+The main change in v6 is that name of a job parameter is now part of the `JobParameter` class *which is now a record* and the `JobParameters` class now holds a set of job parameters instead of a map from "name" -> nameless job parameter".
+
+More details about this change can be found in https://github.com/spring-projects/spring-batch/issues/5010.
+
+### JobParametersIncrementer changes
 
 The `JobParametersIncrementer` concept is a useful abstraction to use when there is a natural sequence of job instances (hourly, daily, etc). The goal of this abstraction is to bootstrap the initial set of job parameters and let the framework calculate the parameters of the next instance in the sequence. This was clear since the initial design of the `JobOperator#startNextInstance(String jobName)` method (notice the lack of job parameters in the signature). The concept is similar to database sequences that are initialized once by the user and incremented automatically by the database system (ie not altered by the user anymore). Therefore, it does not make sense to provide job parameters when using an incrementer. If someone starts to modify the sequence's logic and altering job parameters in between instances, (s)he should not use an incrementer in the first place.
 
