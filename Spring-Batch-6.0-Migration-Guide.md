@@ -105,7 +105,31 @@ public class BarJobConfiguration {
 }
 ```
 
-In this example, note how the job bean name is the same. Common batch configuration can be defined in a shared class, `CommonBatchConfiguration`. Once that in place, you can define two Spring application contexts (one for each job configuration) having a base context with the common configuration as parent:
+In this example, note how the job bean name is the same. Common batch configuration can be defined in a shared class, for example `CommonBatchConfiguration`:
+
+```java
+@EnableBatchProcessing
+@EnableJdbcJobRepository
+public class CommonBatchConfiguration {
+
+    @Bean
+    public DataSource dataSource() {
+        return new EmbeddedDatabaseBuilder()
+                .setType(EmbeddedDatabaseType.H2)
+                .addScript("/org/springframework/batch/core/schema-drop-h2.sql")
+                .addScript("/org/springframework/batch/core/schema-h2.sql")
+                .build();
+    }
+
+    @Bean
+    public JdbcTransactionManager transactionManager(DataSource dataSource) {
+        return new JdbcTransactionManager(dataSource);
+    }
+
+}
+```
+
+Once that in place, you can define two Spring application contexts (one for each job configuration) having a base context with the common configuration as parent:
 
 ```java
 ApplicationContext baseContext = new AnnotationConfigApplicationContext(CommonBatchConfiguration.class);
@@ -121,7 +145,6 @@ barContext.setParent(baseContext);
 Job barJob = barContext.getBean(Job.class);
 jobOperator.start(barJob, new JobParameters());
 ```
-
 
 ### Changes related to `DefaultBatchConfiguration`
 
