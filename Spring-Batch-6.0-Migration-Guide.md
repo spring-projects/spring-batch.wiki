@@ -105,7 +105,7 @@ public class BarJobConfiguration {
 }
 ```
 
-In this example, note how the job bean is the same. Common batch configuration can be defined in a shared class, `CommonBatchConfiguration`. Once that in place, you can define two Spring application contexts (one for each job configuration) having a base context with the common configuration as parent:
+In this example, note how the job bean name is the same. Common batch configuration can be defined in a shared class, `CommonBatchConfiguration`. Once that in place, you can define two Spring application contexts (one for each job configuration) having a base context with the common configuration as parent:
 
 ```java
 ApplicationContext baseContext = new AnnotationConfigApplicationContext(CommonBatchConfiguration.class);
