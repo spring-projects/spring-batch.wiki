@@ -65,6 +65,66 @@ class MyJobConfiguration {
 }
 ```
 
+### Changes related to the modular batch configurations through `@EnableBatchProcessing(modular = true)`
+
+Modular batch configurations through `@EnableBatchProcessing(modular = true)` have been deprecated in favor of using Spring's context hierarchies and `GroupAwareJob`s. This section explains how to migrate the usage of that feature to v6.
+
+Job configurations that might result in bean naming clashes should be separated in different classes (same as v5):
+
+```java
+@Configuration
+@Import(CommonBatchConfiguration.class)
+public class FooJobConfiguration {
+
+    @Bean
+    public Job job(JobRepository jobRepository) {
+        Tasklet tasklet = (contribution, chunkContext) -> {
+            System.out.println("Executing Foo Job");
+            return RepeatStatus.FINISHED;
+        };
+        return new JobBuilder("foo", jobRepository)
+                .start(new StepBuilder("step", jobRepository)
+                        .tasklet(tasklet)
+                        .build()).build();
+    }
+}
+
+@Configuration
+@Import(CommonBatchConfiguration.class)
+public class BarJobConfiguration {
+
+    @Bean
+    public Job job(JobRepository jobRepository) {
+        Tasklet tasklet = (contribution, chunkContext) -> {
+            System.out.println("Executing Bar Job");
+            return RepeatStatus.FINISHED;
+        };
+        return new JobBuilder("bar", jobRepository)
+                .start(new StepBuilder("step", jobRepository)
+                        .tasklet(tasklet)
+                        .build()).build();
+    }
+}
+```
+
+In this example, note how the job bean is the same. Common batch configuration can be defined in a shared class, `CommonBatchConfiguration`. Once that in place, you can define two Spring application contexts (one for each job configuration) having a base context with the common configuration as parent:
+
+```java
+ApplicationContext baseContext = new AnnotationConfigApplicationContext(CommonBatchConfiguration.class);
+JobOperator jobOperator = baseContext.getBean(JobOperator.class);
+
+AnnotationConfigApplicationContext fooContext = new AnnotationConfigApplicationContext(FooJobConfiguration.class);
+fooContext.setParent(baseContext);
+Job fooJob = fooContext.getBean(Job.class);
+jobOperator.start(fooJob, new JobParameters());
+
+AnnotationConfigApplicationContext barContext = new AnnotationConfigApplicationContext(BarJobConfiguration.class);
+barContext.setParent(baseContext);
+Job barJob = barContext.getBean(Job.class);
+jobOperator.start(barJob, new JobParameters());
+```
+
+
 ### Changes related to `DefaultBatchConfiguration`
 
 Similar to the annotation-based approach, the programmatic model based on `DefaultBatchConfiguration` has been updated by introducing two new configuration classes to define store-specific attributes: `JdbcDefaultBatchConfiguration` and `MongoDefaultBatchConfiguration`.
@@ -136,65 +196,6 @@ Step step = new StepBuilder("myStep", jobRepository)
 ```
 
 The legacy implementation will be available in a deprecated form for the entire v6 generation to give our users time to upgrade, but it will not be evolved or maintained in any way. Please consider moving to the new implementation in a timely manner during the lifetime of v6.
-
-### Changes related to the modular batch configurations
-
-Modular batch configurations through `@EnableBatchProcessing(modular = true)` have been deprecated in favor of using Spring's context hierarchies and `GroupAwareJob`s. This section explains how to migrate the usage of that feature to v6.
-
-Job configurations that might result in bean naming clashes should be separated in different classes:
-
-```java
-@Configuration
-@Import(CommonBatchConfiguration.class)
-public class FooJobConfiguration {
-
-    @Bean
-    public Job job(JobRepository jobRepository) {
-        Tasklet tasklet = (contribution, chunkContext) -> {
-            System.out.println("Executing Foo Job");
-            return RepeatStatus.FINISHED;
-        };
-        return new JobBuilder("foo", jobRepository)
-                .start(new StepBuilder("step", jobRepository)
-                        .tasklet(tasklet)
-                        .build()).build();
-    }
-}
-
-@Configuration
-@Import(CommonBatchConfiguration.class)
-public class BarJobConfiguration {
-
-    @Bean
-    public Job job(JobRepository jobRepository) {
-        Tasklet tasklet = (contribution, chunkContext) -> {
-            System.out.println("Executing Bar Job");
-            return RepeatStatus.FINISHED;
-        };
-        return new JobBuilder("bar", jobRepository)
-                .start(new StepBuilder("step", jobRepository)
-                        .tasklet(tasklet)
-                        .build()).build();
-    }
-}
-```
-
-In this example, note how the job bean is the same. Common batch configuration can be defined in a shared class, `CommonBatchConfiguration`. Once that in place, you can define two Spring application contexts (one for each job configuration) having a base context as parent:
-
-```java
-ApplicationContext baseContext = new AnnotationConfigApplicationContext(CommonBatchConfiguration.class);
-JobOperator jobOperator = baseContext.getBean(JobOperator.class);
-
-AnnotationConfigApplicationContext fooContext = new AnnotationConfigApplicationContext(FooJobConfiguration.class);
-fooContext.setParent(baseContext);
-Job fooJob = fooContext.getBean(Job.class);
-jobOperator.start(fooJob, new JobParameters());
-
-AnnotationConfigApplicationContext barContext = new AnnotationConfigApplicationContext(BarJobConfiguration.class);
-barContext.setParent(baseContext);
-Job barJob = barContext.getBean(Job.class);
-jobOperator.start(barJob, new JobParameters());
-```
 
 ## Changes related to job parameters
 
