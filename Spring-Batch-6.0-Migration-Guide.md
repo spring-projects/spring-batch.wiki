@@ -397,3 +397,19 @@ The following APIs were deprecated in previous versions and have been removed in
 - The setter `org.springframework.batch.core.step.tasklet.SystemCommandTasklet#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository ` instead of a `JobExplorer `
 - The constructor `org.springframework.batch.core.partition.support.RemoteStepExecutionAggregator(JobExplorer jobExplorer)`  now accepts a `JobRepository` instead of a `JobExplorer`
 - The setter `org.springframework.batch.core.partition.support.RemoteStepExecutionAggregator#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository ` instead of a `JobExplorer `
+
+## Documentation changes
+
+The Javadocs are now generated and collected as part of the Antora-based documentation process and are located under the same versioned directory of the reference documentation:
+
+```diff
+--https://docs.spring.io/spring-batch/docs/${version}/api/index.html
+++https://docs.spring.io/spring-batch/reference/${version}/api/index.html
+```
+
+Starting from v6, you can find references docs and Java docs in the following locations:
+
+- Reference docs: https://docs.spring.io/spring-batch/reference/6.0/index.html
+- Javadocs: https://docs.spring.io/spring-batch/reference/6.0/api/index.html
+
+Those can be accessed directly from the home page of the project: https://spring.io/projects/spring-batch#learn
