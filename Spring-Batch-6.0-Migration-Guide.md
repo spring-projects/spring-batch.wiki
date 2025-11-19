@@ -1,8 +1,6 @@
-❗ This document is still in progress. We will update it regularly for each milestone version until the GA is released ❗ 
-
 This document is meant to help you migrate your applications to Spring Batch 6.0. Spring Batch 6 does *not* change the minimum required Java version which remains Java 17+.
 
-❗ Heads-up: While we tried to carefully list all changes here, we might have missed an API. If that is the case, then please open an issue by reporting the missing information and we will update this migration guide accordingly.
+❗ Heads-up: While we tried to carefully list all changes here, we might have missed an API or two. If that is the case, then please open an issue by reporting the missing information and we will update this migration guide accordingly.
 
 # Major changes
 
