@@ -242,6 +242,8 @@ Please refer to https://github.com/spring-projects/spring-batch/issues/4910 for 
 
 - The sequence `BATCH_JOB_SEQ` was renamed to `BATCH_JOB_INSTANCE_SEQ`
 
+Migration scripts to v6 can be found here: https://github.com/spring-projects/spring-batch/tree/main/spring-batch-core/src/main/resources/org/springframework/batch/core/migration/6.0
+
 ## Observability changes
 
 The usage of Micrometer's global static meter registry was removed. It is now required to configure an `ObservationRegistry` as a bean in the application context to collect batch metrics. Here is a typical configuration:
