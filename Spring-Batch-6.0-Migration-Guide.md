@@ -156,17 +156,17 @@ Here is an example to migrate a JDBC configuration from v5 to v6:
 // v5
 class MyJobConfiguration extends DefaultBatchConfiguration  {
 
-	@Bean
-	public Job job(JobRepository jobRepository) {
-		return new JobBuilder("job", jobRepository)
-                    // job flow omitted
-                    .build();
-	}
+    @Bean
+    public Job job(JobRepository jobRepository) {
+        return new JobBuilder("job", jobRepository)
+                // job flow omitted
+                .build();
+    }
 
-        @Override
-	protected DataSource getDataSource() {
-	        return new MyBatchDataSource();
-	}
+    @Override
+    protected DataSource getDataSource() {
+        return new MyBatchDataSource();
+    }
 }
 ```
 
@@ -174,17 +174,17 @@ class MyJobConfiguration extends DefaultBatchConfiguration  {
 // v6
 class MyJobConfiguration extends JdbcDefaultBatchConfiguration  {
 
-	@Bean
-	public Job job(JobRepository jobRepository) {
-		return new JobBuilder("job", jobRepository)
-                    // job flow omitted
-                    .build();
-	}
+    @Bean
+    public Job job(JobRepository jobRepository) {
+        return new JobBuilder("job", jobRepository)
+                // job flow omitted
+                .build();
+    }
 
-        @Override
-	protected DataSource getDataSource() {
-	        return new MyBatchDataSource();
-	}
+    @Override
+    protected DataSource getDataSource() {
+        return new MyBatchDataSource();
+    }
 }
 ```
 
