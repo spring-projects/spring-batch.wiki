@@ -476,10 +476,10 @@ The following APIs were deprecated in previous versions and have been removed in
 - The attribute `job-launcher` of the XML element `step.job` in `spring-batch.xsd` was renamed to `job-operator` and now requires a `JobOperator` instead of a `JobLauncher`
 - The constructor `org.springframework.batch.integration.launch.JobLaunchingGateway(JobLauncher jobLauncher)` now accepts a `JobOperator` instead of a `JobLauncher`
 - `org.springframework.batch.integration.launch.JobLaunchingMessageHandler(JobLauncher jobLauncher)` now accepts a `JobOperator` instead of a `JobLauncher`
-- The attribute `` of the XML element `job-launching-gateway` in `spring-batch-integration.xsd` was renamed to `job-operator` and now requires a `JobOperator` instead of a `JobLauncher`
-- The setter `org.springframework.batch.core.step.tasklet.SystemCommandTasklet#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository ` instead of a `JobExplorer `
+- The attribute `job-launcher` of the XML element `job-launching-gateway` in `spring-batch-integration.xsd` was renamed to `job-operator` and now requires a `JobOperator` instead of a `JobLauncher`
+- The setter `org.springframework.batch.core.step.tasklet.SystemCommandTasklet#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository` instead of a `JobExplorer`
 - The constructor `org.springframework.batch.core.partition.support.RemoteStepExecutionAggregator(JobExplorer jobExplorer)`  now accepts a `JobRepository` instead of a `JobExplorer`
-- The setter `org.springframework.batch.core.partition.support.RemoteStepExecutionAggregator#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository ` instead of a `JobExplorer `
+- The setter `org.springframework.batch.core.partition.support.RemoteStepExecutionAggregator#setJobExplorer(JobExplorer jobExplorer)` was renamed to `setJobRepository(JobRepository jobRepository)` and now requires a `JobRepository` instead of a `JobExplorer`
 
 ## Documentation changes
 
