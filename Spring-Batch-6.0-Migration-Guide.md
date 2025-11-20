@@ -281,9 +281,9 @@ A complete example can be found in [ChunkOrientedStepObservabilityIntegrationTes
 
 ## Deprecated features
 
-- The `batch:` XML namespace is deprecated in favor of Java configuration style. You can continue using the XML configuration style, but the `batch:` namespace will not evolve anymore and is scheduled for removal in v7
-- Modular configurations through the `@EnableBatchProcessing(modular = true)` is deprecated in favor of Spring's context hierarchies and `GroupAwareJob`s, and is scheduled for removal in v6.2
-- JUnit 4 support is now deprecated when using `@SpringBatchTest` in favor of JUnit 5+.
+- The `batch:` and `batch-integration:` XML namespaces are deprecated in favor of the Java configuration style. You can continue using the XML configuration style, but the XML namespaces will not evolve anymore and are scheduled for removal in v7
+- Modular configurations through the `@EnableBatchProcessing(modular = true)` is deprecated in favor of Spring's context hierarchies and `GroupAwareJob`s, and is scheduled for removal in v6.2, see [this section](https://github.com/spring-projects/spring-batch/wiki/Spring-Batch-6.0-Migration-Guide#changes-related-to-the-modular-batch-configurations-through-enablebatchprocessingmodular--true)
+- JUnit 4 support is now deprecated when using `@SpringBatchTest` in favor of JUnit 5+ (we recommend upgrading to JUnit 6).
 
 ## Deprecated APIs
 
