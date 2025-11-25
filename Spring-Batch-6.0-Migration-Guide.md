@@ -2,6 +2,8 @@ This document is meant to help you migrate your applications to Spring Batch 6.0
 
 ❗ Heads-up: While we tried to carefully list all changes here, we might have missed an API or two. If that is the case, then please open an issue by reporting the missing information and we will update this migration guide accordingly.
 
+❗ Migration support: if you still need help migrating your application to Spring Batch 6, please open a "Migration Support" request in [GitHub Discussions](https://github.com/spring-projects/spring-batch/discussions/categories/migration-support) and we will help you there.
+
 # Major changes
 
 ## Dependencies upgrade
