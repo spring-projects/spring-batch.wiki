@@ -246,6 +246,8 @@ Please refer to https://github.com/spring-projects/spring-batch/issues/4910 for 
 
 Migration scripts to v6 can be found here: https://github.com/spring-projects/spring-batch/tree/main/spring-batch-core/src/main/resources/org/springframework/batch/core/migration/6.0
 
+NB: The `migration-db2.sql` script is only applicable to Informix servers. IBM DB2 LUW (10.1+) does [not](https://www.ibm.com/docs/en/db2/12.1.x?topic=statements-rename) support sequence renaming. To address this limitation, use a stored procedure or a Java-based program that retrieves the last sequence number and creates a new sequence starting from that value.
+
 ## Observability changes
 
 The usage of Micrometer's global static meter registry was removed. It is now required to configure an `ObservationRegistry` as a bean in the application context to collect batch metrics. Here is a typical configuration:
