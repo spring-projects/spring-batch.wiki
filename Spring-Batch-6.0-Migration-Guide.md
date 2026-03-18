@@ -240,6 +240,10 @@ Starting from v6, When a job parameters incrementer is attached to a job definit
 
 Please refer to https://github.com/spring-projects/spring-batch/issues/4910 for more details about this change.
 
+### Historical data access implications
+
+Due to the change to job parameters in v6, the serialisation format of parameters is different from the one in v5. Therefore, it is not possible to restart failed job instances that were launched with v5 using v6. It is expected that failed v5 job instances are either restarted to success or abandoned _before_ the migration to v6 is done.
+
 ## Database schema changes
 
 - The sequence `BATCH_JOB_SEQ` was renamed to `BATCH_JOB_INSTANCE_SEQ`
