@@ -289,9 +289,9 @@ A complete example can be found in [ChunkOrientedStepObservabilityIntegrationTes
 
 ## Jackson 3 support
 
-Spring Batch 6.0 has been upgraded to support Jackson 3.x for JSON processing. This upgrade ensures compatibility with the latest features and improvements in the Jackson library, while also providing better performance and security. All JSON-related components in Spring Batch, such as the `JsonItemReader` and `JsonFileItemWriter`, as well as the `JacksonExecutionContextStringSerializer` have been updated to use Jackson 3.x by default.
+Spring Batch 6.0 has been upgraded to support Jackson 3.x for JSON processing as well as for serialising the execution context. This upgrade ensures compatibility with the latest features and improvements in the Jackson library, while also providing better performance and security. All JSON-related components in Spring Batch, such as the `JsonItemReader` and `JsonFileItemWriter`, as well as the `JacksonExecutionContextStringSerializer` have been updated to use Jackson 3.x by default. These APIs were not duplicated to support both Jackson 2 and Jackson 3, meaning there is _**no**_ `Jackson2JsonItemReader` and `Jackson3JsonItemReader` for instance (except the `Jackson2ExecutionContextStringSerializer` which is kept in deprecated form). If you want to use Jackson 2 with Spring Batch 6 for JSON processing (ie other than serialising the execution context), then you need to configure custom components that are based on Jackson 2 ([this change set](https://github.com/spring-projects/spring-batch/commit/70865c1805763c3c6118b1adede32b1cb0fcec7c) should help).
 
-The support for Jackson 2.x has been deprecated and will be removed in a future release. If you are currently using Jackson 2.x in your Spring Batch applications, it is recommended to upgrade to Jackson 3.x to take advantage of the latest features and improvements.
+The support for Jackson 2.x to serialise the execution context has been deprecated and will be removed in a future release. If you are currently using Jackson 2.x in your Spring Batch applications, it is recommended to upgrade to Jackson 3.x (ie replace `Jackson2ExecutionContextStringSerializer` with `JacksonExecutionContextStringSerializer`) to take advantage of the latest features and improvements.
 
 # Deprecated features and APIs
 
