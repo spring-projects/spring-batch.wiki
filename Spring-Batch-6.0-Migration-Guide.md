@@ -220,6 +220,17 @@ Step step = new StepBuilder("myStep", jobRepository)
 
 The legacy implementation will be available in a deprecated form for the entire v6 generation to give our users time to upgrade, but it will not be evolved or maintained in any way. Please consider moving to the new implementation in a timely manner during the lifetime of v6.
 
+### Listener exceptions in fault-tolerant steps
+
+Step listeners (`ItemReadListener`, `ItemProcessListener`, `ItemWriteListener`, etc.) are **not** designed to throw exceptions: none of their methods declare one, and errors are expected to be handled in the listener implementation. Those are extension points to add custom code around the read/process/write phase, but are not part of the read/process/write phase itself. Therefore, an exception in a listener should not be treated by the framework as a read/process/write failure (and hence subject to the retry/skip policy), but rather should be considered fatal.
+
+v5 was inconsistent about that: an exception thrown by a listener was wrapped in a `StepListenerFailedException`. It was then treated like a failure of the item being processed: it could be retried, and, if the skip policy allowed it, the item was skipped and the step completed.
+
+In v6, an exception thrown by a listener is not considered a read, process or write failure anymore. It is never subject to the retry or skip policies of the step, and it fails the step with a `FatalStepExecutionException` (the job can still be restarted). As a consequence, `StepListenerFailedException` is no longer thrown by the new implementation. It is deprecated for removal (see "Deprecated APIs" section). When migrating to v6:
+
+- Make sure listeners handle their own errors (for example, by catching and logging them) instead of relying on the step to skip or retry them.
+- If you need to skip or retry an item when something goes wrong, do it in the `ItemReader`, `ItemProcessor` or `ItemWriter` instead of a listener, and configure the retry and skip policies of the step accordingly.
+
 ## Changes related to job parameters
 
 ### API changes
@@ -329,6 +340,7 @@ The following APIs have been deprecated in version 6.0:
 - `SimpleChunkProvider`
 - `SimpleRetryExceptionHandler`
 - `LimitCheckingItemSkipPolicy`
+- `StepListenerFailedException`
 - `org.springframework.batch.core.repository.support.JobRepositoryFactoryBean`: renamed to `JdbcJobRepositoryFactoryBean `
 - `org.springframework.batch.core.repository.explore.support.JobExplorerFactoryBean`: renamed to `JdbcJobExplorerFactoryBean `
 - `org.springframework.batch.core.configuration.annotation.AutomaticJobRegistrarBeanPostProcessor`
