@@ -231,6 +231,25 @@ In v6, an exception thrown by a listener is not considered a read, process or wr
 - Make sure listeners handle their own errors (for example, by catching and logging them) instead of relying on the step to skip or retry them.
 - If you need to skip or retry an item when something goes wrong, do it in the `ItemReader`, `ItemProcessor` or `ItemWriter` instead of a listener, and configure the retry and skip policies of the step accordingly.
 
+### `ChunkListener` callbacks are now called inside the chunk transaction
+
+In v5, `ChunkListener#beforeChunk(ChunkContext)` was called inside the chunk transaction, while `ChunkListener#afterChunk(ChunkContext)` was called **after** the chunk transaction had been committed and completed. `ChunkListener#afterChunkError(ChunkContext)` was called from the transaction's `afterCompletion` callback, after the rollback, but with transactional resources still bound. The three callbacks therefore ran in three different transactional contexts.
+
+In v6, `beforeChunk(Chunk)`, `afterChunk(Chunk)` and `onChunkError(Exception, Chunk)` are all called inside the chunk transaction:
+
+- `beforeChunk(Chunk)` is called after the chunk is read and before it is processed.
+- `afterChunk(Chunk)` is called after the chunk is written and **before** the transaction is committed.
+- `onChunkError(Exception, Chunk)` is called when processing or writing the chunk fails, before the transaction is rolled back.
+
+The main reason for this change is consistency. Anything a listener did in v5's `afterChunk` ran outside of the chunk transaction, so it could get out of sync with the state of the chunk: if the chunk transaction committed but the listener's own transaction rolled back, the listener's data and the chunk's data diverged. An exception thrown by `afterChunk` could not undo the chunk either: the chunk was already committed, but the step was reported as failed. In v6, whatever a listener does participates in the chunk transaction. If the listener fails, the chunk is rolled back and the step execution is restored to its previous state, so the chunk can be restarted.
+
+When migrating to v6:
+
+- Do not use `afterChunk` to run code that must only happen once the chunk is committed (for example, notifying an external system). The commit can still fail after `afterChunk` has been called.
+- Data access in `onChunkError` runs within the transaction that is about to be rolled back. Use `PROPAGATION_REQUIRES_NEW` for any transactional operation that must survive the rollback.
+
+If you need to run code after a chunk transaction has completed, use the extension points of the transaction manager of the step (ie `TransactionExecutionListener`) instead of `ChunkListener`. Otherwise, wrap the transaction manager in a decorator that runs the code after `commit` or `rollback` returns.
+
 ## Changes related to job parameters
 
 ### API changes
