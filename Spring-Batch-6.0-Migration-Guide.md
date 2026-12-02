@@ -250,6 +250,18 @@ When migrating to v6:
 
 If you need to run code after a chunk transaction has completed, use the extension points of the transaction manager of the step (ie `TransactionExecutionListener`) instead of `ChunkListener`. Otherwise, wrap the transaction manager in a decorator that runs the code after `commit` or `rollback` returns.
 
+### Retry runs in place, in the chunk transaction
+
+In 5.x, a failed write rolled the chunk transaction back and replayed the chunk in a new transaction until the retry was exhausted (a stateful retry, based on Spring Retry). In 6.x, the retry is based on the core retry support of Spring Framework 7, which is stateless: `ChunkOrientedStep` re-invokes the processor or writer in the same chunk transaction, without rolling it back between attempts. The deprecated `chunk(int, PlatformTransactionManager)` builder method keeps the 5.x behavior.
+
+As a result:
+
+- An exception that makes the chunk transaction unusable (for example a JPA flush failure, or any failed statement on a database such as PostgreSQL that aborts the whole transaction) cannot be recovered by a retry. Declare it as skippable instead: the chunk is rolled back and its items are re-attempted one per transaction.
+- The side effects of a failed attempt are not undone before the next attempt. Declare an exception as retryable for a writer only if a failed attempt has no side effect in the transaction (all or nothing, or idempotent). Otherwise, declare it as skippable.
+- Exceptions thrown by writes must not be swallowed, so that the step can roll back and apply the retry and skip policies.
+
+See [Retry and Transactions](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/retry-logic.html#retryAndTransactions) for details.
+
 ## Changes related to job parameters
 
 ### API changes
