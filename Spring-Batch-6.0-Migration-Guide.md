@@ -293,7 +293,7 @@ The same applies to a custom retry policy passed to `retryPolicy(...)`: use `Ret
 
 The previous behavior is unchanged with XML configuration (`retry-limit`) and with the deprecated `StepBuilder#chunk(int, PlatformTransactionManager)` method, which still use the 5.x step implementation: there, the limit is still the total number of attempts.
 
-Note that, in both cases, the retry limit is per chunk, not per item. The limit starts again for each chunk. See the [Retry Logic](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/retry-logic.html) section of the reference documentation for details.
+Note that, in both cases, the retry of a write covers the whole chunk: the items of a chunk share the same limit when writing, while reading and processing have a limit per item. See the [Retry Logic](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/retry-logic.html) section of the reference documentation for details.
 
 ## Changes related to job parameters
 
