@@ -262,6 +262,39 @@ As a result:
 
 See [Retry and Transactions](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/retry-logic.html#retryAndTransactions) for details.
 
+### The retry limit now counts retries, not attempts
+
+In Spring Batch 5.x, the retry limit of a fault-tolerant step was the total number of attempts, including the first one: `retryLimit(3)` meant that a failing call was attempted at most three times (two retries), and `retryLimit(1)` meant no retry at all.
+
+In Spring Batch 6.0, the new chunk-oriented step (configured with `StepBuilder#chunk(int)`) uses the retry support of Spring Framework 7, where the limit is the number of retries after the first attempt (`RetryPolicy.Builder#maxRetries`). `retryLimit(3)` now means that a failing call is attempted at most four times (three retries).
+
+To keep the same number of attempts as in 5.x, decrease the limit by one:
+
+```java
+// Spring Batch 5.x: up to 3 attempts
+new StepBuilder("step", jobRepository)
+    .<String, String>chunk(10, transactionManager)
+    .faultTolerant()
+    .retry(TransientDataAccessException.class)
+    .retryLimit(3)
+    // ...
+
+// Spring Batch 6.0: up to 3 attempts
+new StepBuilder("step", jobRepository)
+    .<String, String>chunk(10)
+    .transactionManager(transactionManager)
+    .faultTolerant()
+    .retry(TransientDataAccessException.class)
+    .retryLimit(2)
+    // ...
+```
+
+The same applies to a custom retry policy passed to `retryPolicy(...)`: use `RetryPolicy.builder().maxRetries(n)`, where `n` is the number of retries.
+
+The previous behavior is unchanged with XML configuration (`retry-limit`) and with the deprecated `StepBuilder#chunk(int, PlatformTransactionManager)` method, which still use the 5.x step implementation: there, the limit is still the total number of attempts.
+
+Note that, in both cases, the retry limit is per chunk, not per item. The limit starts again for each chunk. See the [Retry Logic](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/retry-logic.html) section of the reference documentation for details.
+
 ## Changes related to job parameters
 
 ### API changes
